@@ -1,0 +1,1300 @@
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+
+                           MITRA–TRACE
+               INTEGRATED COMPANION ECOSYSTEM
+                           & ENGINEERING BLUEPRINT
+    Standalone Alliance Ring • Psychological Intelligence • Multimodal Coordination • Privacy & Safety
+
+
+
+
+                  Illustrative AI-generated concept image. It is not a photograph of a working prototype.
+
+
+                            Prepared for mentor review | 8 December 2026
+     Design specification and research concept — not a certified product, medical device or clinically validated
+                                                      intervention.
+
+
+
+
+                           Concept and engineering specification • December 2026 | Page 1
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+Document guide
+ Section                                                       What it covers
+ 1. Purpose and status                                         Scope, assumptions and implementation truthfulness
+ 2. Project overview                                           Problem framing, intended users and design principles
+ 3. Ecosystem and architecture                                 Ring, app, robot, projection, CAMCA, TRACE-P and MSPTA
+                                                               Independent modes, hardware blocks, functions and
+ 4. Alliance Ring
+                                                               feasibility
+ 5. TRACE-P                                                    Evidence-aware psychological intelligence workflow
+ 6. Conversation and sensing                                   Adaptive dialogue, audio and camera consent rules
+ 7. SOS and reporting                                          Emergency workflow, contacts, reminders and reports
+ 8. Privacy and security                                       MSPTA, data lifecycle, safeguards and limits
+                                                               Standalone, connected, offline and failure-handling
+ 9. Workflows and interfaces
+                                                               scenarios
+ 10. Validation plan                                           Engineering tests, study boundaries and evaluation metrics
+                                                               Build sequence, dependencies and unresolved feasibility
+ 11. Roadmap and risks
+                                                               gates
+ 12. Glossary                                                  Acronyms and key terms
+
+
+
+
+Purpose
+This document consolidates the MITRA–TRACE concept into one mentor-review blueprint. It explains what the
+system is intended to do, how its modules interact, what the Alliance Ring must do independently, what remains
+optional, and how safety, privacy and evidence quality are handled.
+
+
+Status labels used throughout
+ Label                                                         Meaning
+ Design requirement                                            A capability or constraint the intended system must satisfy.
+                                                               A technically plausible approach that still needs engineering
+ Proposed implementation
+                                                               and testing.
+                                                               A capability that can improve the experience but must not
+ Optional extension
+                                                               be required for core ring use.
+                                                               A feature or hypothesis requiring additional validation
+ Future research
+                                                               before product claims.
+                                                               No evidence is available here that the feature has been
+ Not demonstrated
+                                                               implemented or tested in a working device.
+
+
+
+ Important status note This is a consolidated design specification, not proof that the integrated ring, robot,
+ psychological engine, emergency service or security system has been built. Any earlier software
+ demonstration should be described only by the functions actually tested; it does not establish autonomous
+ ring hardware or clinical effectiveness.
+
+
+
+
+Design choices used as the baseline in this draft
+Baseline for this draft: user-activated sensing with visible indicators; user confirmation before first-release SOS;
+and local-first storage with explicitly authorized encrypted cloud sync. These are design assumptions, not
+implemented capabilities.
+
+
+
+
+                               Concept and engineering specification • December 2026 | Page 2
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+1. Project purpose and scope
+1.1 What MITRA–TRACE is
+MITRA–TRACE is a proposed companion and assistive-interaction ecosystem combining a standalone wearable,
+optional robot and smartphone interfaces, and a transparent psychological-support research engine. It is
+intended to support reflection, everyday conversation, reminders, user-directed check-ins, communication
+assistance and coordinated emergency workflows. It is not intended to diagnose mental disorders, replace
+professional care, or claim certainty about a person’s emotions.
+
+MITRA describes the interactive ecosystem: the Alliance Ring, CulturaMind app, optional MITRA companion
+robot and optional projection interface. TRACE-P describes the evidence-aware psychological intelligence
+approach. CAMCA coordinates device permissions and actions. MSPTA provides the security, privacy and trust
+architecture.
+
+
+1.2 The problem being addressed
+People may find it difficult to maintain continuity across conversations, self-reflection, reminders and support
+tools. Information can be fragmented across devices, and generic prompts may fail to account for a person’s
+context, language or changing preferences. Wearables can provide convenient access, but many depend on a
+phone for connectivity or processing. The project explores whether a user-controlled, standalone wearable and
+evidence-traceable support workflow can provide a more continuous and transparent experience.
+
+
+1.3 Intended support domain
+The system may support general wellbeing reflection, stress check-ins, habit awareness, communication
+practice, confidence-building exercises, journaling and access to appropriate information. “Every kind of
+psychological problem” is not a safe or scientifically defensible scope. Different difficulties have different causes
+and require different levels of care. The system must recognize when a topic is outside its capability and
+encourage appropriate support rather than attempt to solve it automatically.
+
+
+1.4 Primary objectives
+   Create a standalone Alliance Ring whose core functions do not require a phone or robot nearby.
+   Provide a consent-aware way to coordinate the ring, app, robot and optional projection.
+   Represent patterns and possible explanations transparently, including uncertainty and contradictory
+    evidence.
+   Adapt conversational prompts to user preferences without treating voice or facial cues as proof of emotion.
+   Provide user-controlled emergency contacts, alerts, reminders and reports with truthful delivery states.
+   Protect sensitive conversations, wellbeing records, identity and device communications through layered
+    security.
+   Validate technical reliability and user experience before making psychological or safety claims.
+
+
+1.5 What the system will not claim
+   It will not claim to detect a person’s true emotion from a voice, face, heart rate or movement signal.
+   It will not make a diagnosis or prescribe treatment.
+   It will not guarantee that an emergency message reaches a responder or contact.
+   It will not claim perfect cybersecurity or complete protection from hacking.
+   It will not silently record conversations, activate cameras or share sensitive data.
+   It will not claim to work offline with every cloud or live-information feature.
+
+
+
+
+                            Concept and engineering specification • December 2026 | Page 3
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+2. Ecosystem at a glance
+2.1 The four user-facing elements
+ Element                              Role                                       Independence rule
+                                      Primary personal wearable: voice access,   Must perform core ring functions with its
+ Alliance Ring                        reminders, supported sensing, records,     own processor, storage, power and
+                                      alerts and SOS.                            network path.
+                                      Detailed dashboard for configuration,
+                                                                                 Optional. Loss of the app must not disable
+ CulturaMind app                      review, charts, longer records,
+                                                                                 core ring functions.
+                                      accessibility and optional backup.
+                                      Physical conversational platform, richer
+                                                                                 Optional. Ring must not need the robot to
+ MITRA companion robot                audio/visual interaction and optional
+                                                                                 operate.
+                                      environmental sensing.
+                                      Optional shared visual interface for       Future extension; not required for the
+ Interactive projection
+                                      guided activities or summaries.            core product.
+
+
+
+
+2.2 The three core technical contributions
+ Contribution                         Purpose                                    Why it matters
+                                                                                 Coordinates devices and actions without
+                                      Consent-Aware Multimodal Coordination
+ CAMCA                                                                           silently transferring authority or data
+                                      Architecture.
+                                                                                 between them.
+                                                                                 Maintains a transparent path from user-
+                                      Transdiagnostic Research, Assessment,
+                                                                                 approved observations to possible
+ TRACE-P                              Causal Exploration and Evidence-based
+                                                                                 explanations, support choices and
+                                      Personalisation.
+                                                                                 outcome review.
+                                                                                 Makes privacy, identity, secure updates,
+                                      MITRA Security, Privacy and Trust
+ MSPTA                                                                           access control, audit and recovery first-
+                                      Architecture.
+                                                                                 class system requirements.
+
+
+
+
+                          Concept and engineering specification • December 2026 | Page 4
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+2.3 High-level architecture
+
+
+
+
+    Figure 1. The Alliance Ring is the standalone primary device. The app, robot and projection are optional extensions; CAMCA
+             coordinates connected operation, while TRACE-P and MSPTA provide intelligence and trust foundations.
+
+
+
+3. CAMCA: consent-aware coordination
+3.1 Definition
+CAMCA means Consent-Aware Multimodal Coordination Architecture. It is the system layer that governs how
+the Alliance Ring, CulturaMind app, MITRA robot and optional projection discover one another, exchange
+permitted information and carry out user-approved actions. It does not make the phone or robot the master
+controller of the ring.
+
+
+3.2 Core functions
+    Device identity and pairing: each device has a distinct identity and must be explicitly enrolled.
+    Permission management: permissions are specific to the data type, purpose, recipient device and time
+     period.
+    Message routing: route only the minimum data required by the approved task.
+    Action confirmation: sensitive actions, including sending an SOS, making an outbound call, sending a
+     message, sharing a report or initiating a transaction, require clear user intent and the configured
+     confirmation process.
+    Connection state: show which device is available, offline, paired or unable to complete an action.
+    Conflict handling: handle stale permissions, duplicate events, timeouts and conflicting commands safely.
+    Graceful degradation: if a connected device disappears, the ring returns to its own standalone mode.
+    Auditability: record security-relevant actions and permission changes without keeping unnecessary content.
+
+
+3.3 Authority model
+The ring is authoritative for its local sensors, local records and user controls. A connected app may configure or
+review only the permissions granted to it. The robot may receive only information needed for the active
+interaction. No device should infer that a permission granted to one device automatically applies to every other
+
+
+
+                               Concept and engineering specification • December 2026 | Page 5
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+device. Revoking a permission must stop future collection or sharing as soon as technically possible and clearly
+explain any data already transmitted.
+
+
+3.4 Example coordination policy
+ Situation                                Allowed behaviour                                Not allowed
+                                          Sync the categories the user enabled;            Upload the entire ring history merely
+ Ring connected to app
+                                          show sync status.                                because pairing exists.
+                                          Ask for or use a narrowly scoped, active-        Give the robot permanent access to all
+ Robot requests wellbeing context
+                                          session permission.                              psychological records.
+                                          Continue supported ring functions locally        Freeze SOS or claim the ring is unusable
+ Ring loses app connection
+                                          and show disconnected state.                     without the phone.
+                                          Stop new capture and indicate the                Continue background capture under
+ User revokes microphone permission
+                                          microphone is off.                               another module.
+
+
+
+
+4. Alliance Ring: standalone primary device
+4.1 Independence requirement
+ Core requirement The Alliance Ring must be capable of its supported core functions with the phone and
+ robot powered off, absent or disconnected. The ring must have its own compute, local storage, battery, user
+ controls and independent network connection for online services.
+
+
+This replaces the earlier assumption that the ring is mainly a Bluetooth interface bridged through the phone. In
+the revised architecture, the phone is optional. The ring is the primary personal device, and other devices
+extend rather than enable its core capabilities.
+
+
+4.2 What it should do independently
+ Capability                               Standalone requirement                           Important boundary
+                                                                                           High-quality two-way audio in a small ring is
+                                          User can start a conversation directly with
+ Voice interaction                                                                         a major acoustic and battery challenge;
+                                          the ring.
+                                                                                           verify before promising it.
+                                          If cellular/audio hardware supports it, place    The user must review and confirm before a
+ Calls and dictation                      or receive calls and dictate message drafts      message or call is sent; carrier and acoustic
+                                          directly on the ring.                            support must be tested.
+                                          Play supported local or streamed audio           Streaming needs the ring’s own data
+ Audio / music                            through ring output or a directly paired         connection; ring-only audio quality and
+                                          audio device.                                    battery life are feasibility gates.
+                                                                                           Cloud AI requires coverage and service
+                                          Use a direct cellular/eSIM data path for
+ AI access                                                                                 availability; offline local assistance will be
+                                          online AI, without routing through a phone.
+                                                                                           more limited.
+                                          Run local commands, saved information,
+                                                                                           Do not imply full cloud-level reasoning
+ Offline assistance                       reminders, settings and bounded on-device
+                                                                                           works without a network.
+                                          logic.
+                                          Store and present scheduled reminders and        User controls schedule, quiet hours and
+ Check-ins and reminders
+                                          user-entered check-ins.                          notifications.
+                                          Acquire only the sensors physically installed    Sensors do not prove emotion, diagnosis or
+ Sensor functions
+                                          and enabled.                                     emergency.
+                                          Start an alert using ring controls and its own   Delivery depends on battery, network,
+ SOS
+                                          connectivity.                                    routing and recipient response.
+                                          Store approved contacts securely on the          The contact list must be verified and editable
+ Trusted contacts
+                                          ring.                                            by the user.
+                                          Store selected records locally in encrypted      Detailed review and long charts may be
+ Personal records
+                                          storage.                                         more practical in the app.
+                                          Support local lock, authentication, secure       No device can guarantee absolute resistance
+ Security controls
+                                          pairing and permission indicators.               to attacks.
+
+
+
+
+                              Concept and engineering specification • December 2026 | Page 6
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+ Capability                                  Standalone requirement                          Important boundary
+                                             Provide concise on-ring summaries and           Long reports and rich charts are optional
+ Basic summaries
+                                             status.                                         app functions.
+
+
+
+
+4.3 Hardware blocks
+
+
+
+
+ Figure 2. Proposed functional hardware blocks. This is a system-level block diagram, not a confirmed circuit or bill of materials.
+
+
+4.4 Candidate hardware requirements
+ Subsystem                                   Candidate requirement / direction               Feasibility issue to test
+                                             Low-power microcontroller or wearable
+                                                                                             Compute limits, memory, heat and wake-
+ Processor                                   application processor, selected for local UI,
+                                                                                             word/voice workload.
+                                             security and audio tasks.
+                                             Cellular / eSIM modem for independent data
+                                                                                             Antenna size, carrier support, certification,
+ Connectivity                                and messaging; GNSS or another location
+                                                                                             power draw and coverage.
+                                             method as suitable.
+                                             Selected motion and physiological sensors       Skin contact, fit, movement artefacts,
+ Sensors
+                                             based on research questions.                    calibration and user diversity.
+                                             Microphone, private audio output or
+                                                                                             Tiny acoustic chamber, feedback,
+ Audio                                       compatible built-in transducer, physical
+                                                                                             intelligibility, privacy and energy use.
+                                             mute control.
+                                             Physical SOS/control button, haptic motor,      Avoid accidental activation and make status
+ User controls
+                                             simple status LEDs or small display.            accessible.
+                                             Rechargeable battery, protected charging        Battery capacity competes with ring size,
+ Power
+                                             circuit and battery telemetry.                  cellular peak current and feature set.
+                                             Encrypted local flash, secure key storage       Key provisioning, secure recovery and
+ Storage/security
+                                             where feasible, signed firmware updates.        device loss handling.
+                                             Water/sweat resistant enclosure with safe       Thermal dissipation, serviceability and
+ Enclosure
+                                             skin-contact materials.                         antenna performance.
+
+
+
+
+4.5 Critical engineering reality
+A normal-sized ring has very little volume for a cellular modem, antennas, GNSS, battery, microphone, audio
+output, sensors and processor. Cellular transmission also creates short periods of high power demand. A ring
+
+
+
+
+                               Concept and engineering specification • December 2026 | Page 7
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+can be independent in its architecture, but fitting every desired subsystem into a comfortable, safe ring may not
+be feasible in the first physical design. The team must measure the trade-off rather than assume it away.
+
+A practical design may need a slightly larger ring body, a detachable ring module, or a compact wearable
+companion module while preserving the requirement that the system does not depend on a phone or robot. If
+the final enclosure cannot provide adequate audio, radio performance or battery life, those functions must be
+redesigned or clearly limited - not silently delegated to a phone.
+
+
+4.6 Online and offline modes
+
+
+
+
+         Figure 3. Three operating modes. The ring remains primary; cloud features require the ring’s own connection.
+
+Standalone online mode can support cloud AI and network services over the ring’s own connection. Standalone
+offline mode can support saved contacts, local records, reminders, simple commands and limited on-device
+assistance. Connected-extension mode adds the app, robot or projection for richer interfaces, but the ring
+retains local permissions and core controls.
+
+
+4.7 What should not be promised as ring-only
+   Camera-based environmental awareness unless a camera is physically integrated into the ring or an
+    independently powered camera module is provided; pairing a phone camera does not count as ring-only
+    operation.
+   Large-screen charts, long-form reports or detailed record editing; these are better suited to CulturaMind.
+   Unlimited high-quality conversational AI without network access or substantial onboard compute.
+   Guaranteed GPS location indoors or in all environments.
+   Guaranteed emergency delivery regardless of power, coverage or recipient availability.
+
+
+5. TRACE-P: psychological intelligence engine
+5.1 Full name and purpose
+TRACE-P stands for Transdiagnostic Research, Assessment, Causal Exploration and Evidence-based
+Personalisation. It is a proposed research and software framework for organising user-approved observations,
+exploring within-person patterns, maintaining competing explanations and evaluating whether selected
+supportive activities are useful. It does not diagnose or determine the “real cause” of a person’s difficulty.
+
+
+
+
+                             Concept and engineering specification • December 2026 | Page 8
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+5.2 What makes TRACE-P different as a design proposal
+The project should not claim to have invented experience sampling, ecological momentary assessment,
+idiographic network analysis, Bayesian time-series modelling or just-in-time adaptive interventions. These are
+existing research approaches. The proposed contribution is to connect them through a transparent and
+reviewable workflow: observations and context are recorded; multiple explanations can coexist; confidence and
+missing evidence are visible; the user can challenge the interpretation; support options are evaluated; and weak
+hypotheses can be revised or retired.
+
+
+5.3 Workflow
+
+
+
+
+    Figure 4. TRACE-P turns user-approved observations into reviewable hypotheses and measured support options, not diagnoses.
+
+
+5.4 Psychological Hypothesis Ledger (PHL)
+The Psychological Hypothesis Ledger is the proposed record that prevents a model from presenting one
+explanation as unquestionable fact. Each hypothesis should include:
+
+      Observation references: the check-ins or records that led to the hypothesis.
+      Context: time, situation, user-reported factors and relevant uncertainty.
+      Alternative explanations: other plausible interpretations, including non-psychological context.
+      Supporting evidence and contradictory evidence.
+      Confidence or uncertainty expressed in understandable terms, with a reason.
+      Next appropriate question or measurement, only if useful and consented.
+      User review state: accepted as a possibility, corrected, rejected, deferred or not reviewed.
+      Outcome: whether the proposed support was tried and how the user rated its usefulness.
+
+
+5.5 Candidate analytical methods
+    Method                                      Potential role                                   Caution
+                                                Collect brief user-reported check-ins close to   Question burden, missing data, reactivity
+    Experience sampling / EMA
+                                                everyday events.                                 and representativeness.
+                                                Explore relationships among variables            Requires enough high-quality observations;
+    Fully idiographic network analysis
+                                                within one person over time.                     network edges are not automatically causal.
+                                                Represent uncertainty and changes in an          Model assumptions, drift, sparse data and
+    Bayesian time-series / state-space models
+                                                individual’s time series.                        calibration must be tested.
+
+
+                                    Concept and engineering specification • December 2026 | Page 9
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+    Method                                   Potential role                                  Caution
+                                                                                             A shift may reflect routine, illness, device
+    Change-point detection                   Flag possible shifts in patterns for review.
+                                                                                             change, missingness or noise.
+                                             Test whether a support option plausibly         Causal claims require appropriate design,
+    Causal evaluation designs
+                                             changes a selected outcome.                     safety oversight and sufficient data.
+
+
+
+
+5.6 Example of safe interpretation
+    Example wording “Your check-ins suggest a pattern, but other explanations remain possible. Review it or
+    skip it.”
+
+
+The system must not say “you have an anxiety disorder”, “your voice proves you are upset”, or “we found the
+cause” based on sensor trends. Users must be able to correct context, reject a hypothesis, pause data collection
+and delete their records.
+
+
+5.7 Support-option selection
+A support option may include a user-selected reflection prompt, reminder, private wellbeing diary entry,
+grounding activity, social-confidence rehearsal, communication practice or suggestion to consult an appropriate
+human professional. The system should explain why an option is being offered, identify its evidence level and
+let the user decline. It should track whether the user found it useful, neutral or unhelpful; it should not
+automatically intensify interventions based on unverified predictions.
+
+
+6. Adaptive conversation and environmental awareness
+6.1 Adaptive conversational intelligence
+MITRA should support ordinary conversation and follow-up questions, while adapting language complexity,
+pacing and prompt style to the user’s stated preferences. It may notice a change in a user’s conversational
+pattern and offer a gentle, optional check-in. The purpose is to make interaction more understandable and
+supportive, not to infer a hidden emotional truth. The companion style may be warm, familiar and configurable,
+while remaining transparent that it is an AI system and never impersonating a real family member or another
+person. Adaptive learning may refine prompt timing, vocabulary and preferred activities from explicit user
+feedback; it must not silently change privacy, emergency or safety settings.
+
+
+6.2 Example interaction
+    Step                                                              Example behaviour
+                                                                      The user’s recent responses are shorter than their own usual
+    Notice
+                                                                      pattern.
+                                                                      “Your replies seem a little shorter than usual today. Is
+    Ask gently                                                        something on your mind, or would you rather talk about
+                                                                      something else?”
+                                                                      The user can answer, change topic, mute prompts or turn off
+    Give control
+                                                                      adaptive questions.
+                                                                      Ask one relevant, non-leading question; avoid repeatedly
+    Follow up carefully
+                                                                      probing the same subject.
+                                                                      If the user says nothing is wrong, accept the correction and do
+    Respect correction
+                                                                      not insist on a hidden explanation.
+
+
+
+
+6.3 Language and accent support
+      Offer clearly supported languages and let users choose their preferred language.
+      Test speech recognition across selected accents, speech rates and noisy environments.
+
+
+                                Concept and engineering specification • December 2026 | Page 10
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+     Allow text alternatives and user corrections when speech recognition is uncertain.
+     Use the user’s preferred level of formality and vocabulary without impersonating the user or another
+      person.
+     Do not treat accent, dialect, grammar or language switching as a sign of intelligence, distress or diagnosis.
+     Offer cultural and regional adaptation only through user-selected preferences and reviewed localization; do
+      not infer culture from a name, accent or location or rely on stereotypes.
+     Offer optional social-confidence practice, such as rehearsing a conversation or planning how to ask for help,
+      without scoring the user’s worth or pressuring them to participate.
+
+
+6.4 General conversation and knowledge updates
+A general conversation mode may answer everyday questions, explain concepts and discuss broad topics.
+Current answers require reliable retrieval or a verified data source; model updates alone do not guarantee
+factual accuracy. The system should identify uncertainty, distinguish stored knowledge from newly retrieved
+information and avoid presenting unsupported claims as facts.
+
+Software/model updates, external knowledge sources, conversation history, long-term memories and
+psychological records must be separate data categories. Updating the model must not erase the user’s data.
+Updates should be versioned, tested, communicated and recoverable where technically possible.
+
+
+6.5 Audio and camera awareness
+    Consent rule Microphone and camera activity must be user-activated or covered by explicit, specific consent.
+    Show a clear active indicator, provide a physical or software stop control, avoid recording by default, and
+    respect the consent and privacy of other people present.
+
+
+     Audio can be used for an active user-directed conversation or explicitly enabled task; passive always-on
+      recording is not the default.
+     Camera access should be initiated by the user or a clearly disclosed task and should have an obvious
+      indicator and immediate stop control.
+     Only collect the minimum content needed; prefer on-device processing and short-lived buffers where
+      feasible.
+     Do not secretly analyse nearby conversations, identify bystanders or retain audio/video without an explicit,
+      justified purpose.
+     Voice pitch, speed, facial movement and sensor readings are not reliable proof of a person’s internal
+      emotional state.
+For the first ring prototype, a camera is not a core requirement. If camera-based awareness is later required
+without a phone or robot, it needs an independently powered and networked camera-capable module with the
+same visible consent and privacy controls. A ring without camera hardware cannot provide camera-based
+analysis on its own.
+
+
+7. Emergency workflow, contacts and reporting
+7.1 Emergency assistance capability
+The Alliance Ring should provide a user-controlled way to initiate an SOS workflow independently. It can use its
+own cellular connection to contact configured people or supported services. The design must distinguish an alert
+attempt from a successful transmission and from confirmed receipt. It must not imply that an emergency
+responder is monitoring the user continuously.
+
+
+
+
+                             Concept and engineering specification • December 2026 | Page 11
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+7.2 SOS states
+
+
+
+
+  Figure 5. SOS status model. “Requested”, “sending”, “sent” and “delivery confirmed” are different states and must be displayed
+                                                            honestly.
+
+
+7.3 First-release behaviour
+1. User configures and verifies emergency contacts and the information to share.
+2. User starts SOS from a physical control or clear menu.
+3. The ring gives a clear confirmation step in the initial version, with an accessible cancel action before
+   transmission.
+4. The ring attempts the configured call or message over its own connection.
+5. The ring displays the actual status: requested, queued, sending, sent, delivery confirmed, failed or unknown.
+6. If the network is unavailable, the ring stores a retry request only if appropriate and tells the user that delivery
+   has not occurred.
+7. Any later pre-authorized automation must be an explicit opt-in feature with robust cancellation, false-trigger
+   testing and clear logs.
+
+
+7.4 Emergency contact management
+Users should be able to add, edit, verify and remove trusted contacts. Country- and region-specific emergency
+service information must be sourced from authoritative, current sources before release. Do not rely on
+unverified static numbers. The ring should store approved contact data securely and support periodic
+verification.
+
+
+7.5 Reminders, reports and charts
+ Feature                                    Expected behaviour                          Boundary
+                                            User schedules wellbeing check-ins,         Do not present a reminder as continuous
+ Reminders
+                                            appointments or personal tasks.             professional monitoring.
+                                            Summarise user-entered check-ins and        Show missing data and avoid causal
+ Daily / weekly summaries
+                                            selected sensor trends.                     claims.
+                                            Display trends with dates, source and       No misleading axes or “emotion score”
+ Charts
+                                            uncertainty.                                presented as truth.
+                                            User reviews and explicitly selects what    Never send full psychological history by
+ Shareable report
+                                            to share and with whom.                     default.
+
+
+
+
+                              Concept and engineering specification • December 2026 | Page 12
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+    Feature                                 Expected behaviour                          Boundary
+                                            Send only the minimum user-approved
+                                                                                        Show exactly what was included and the
+    Emergency report                        information needed for the configured
+                                                                                        transmission status.
+                                            workflow.
+
+
+
+
+7.6 Failure and misuse protections
+      Prevent accidental SOS activation through deliberate control design and a visible confirmation step.
+      Provide a clear cancellation path before sending and explain that a message already sent cannot be recalled.
+      Protect against duplicate alerts and repeated retries that could create confusion.
+      Never claim that police, a doctor, a firefighter or another responder has been dispatched unless a reliable
+       acknowledgement confirms it.
+      Log status changes in a privacy-preserving way and let the user inspect the history.
+
+
+8. MSPTA: security, privacy and trust architecture
+8.1 Purpose
+MSPTA means MITRA Security, Privacy and Trust Architecture. It is a cross-cutting set of controls covering the
+ring, app, robot, projection, services, data stores, device updates and communication channels. “Anti-hacking”
+should be understood as a programme of prevention, detection, containment and recovery - not a promise that
+compromise is impossible.
+
+
+8.2 Security requirements
+    Area                                                         Required control direction
+                                                                 Unique device identities, secure enrolment, strong user
+    Identity and access
+                                                                 authentication and least-privilege permissions.
+                                                                 Protect sensitive data in transit and at rest; manage keys
+    Encryption
+                                                                 securely and rotate or revoke them when needed.
+                                                                 Authenticated pairing, explicit approval, revocation and clear
+    Device pairing
+                                                                 device inventory.
+                                                                 Signed updates, integrity checks, versioning, rollback/recovery
+    Firmware and updates
+                                                                 planning and a secure update channel.
+                                                                 Authenticated requests, authorization checks, input validation,
+    Application/API security
+                                                                 rate limits and secure session handling.
+                                                                 Encrypted storage, device-lock protections, access timeout and
+    Local records
+                                                                 controlled export.
+                                                                 Record security and permission events while minimizing
+    Audit
+                                                                 sensitive content in logs.
+                                                                 Detect suspicious access patterns, provide a response plan and
+    Monitoring and response
+                                                                 notify the user when appropriate.
+                                                                 Encrypted, user-authorized backups and a documented
+    Backup and recovery
+                                                                 recovery process.
+                                                                 Threat modelling, code review, dependency checks,
+    Testing                                                      vulnerability assessment and independent security testing
+                                                                 before release.
+
+
+
+
+8.3 Privacy by design
+      Data minimisation: collect only what is necessary for a specific feature.
+      Purpose limitation: do not reuse wellbeing or psychological records for unrelated purposes without specific
+       consent.
+      Separation: keep general chat, long-term memory, sensor data, SOS contacts and psychological records
+       logically separated.
+
+
+                               Concept and engineering specification • December 2026 | Page 13
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+      User control: let users inspect, correct, export, archive and delete records where technically possible.
+      Clear retention: explain retention periods, backup behaviour and any limits on deletion.
+      Local-first default: keep data on the ring or user-controlled device where feasible; use encrypted cloud
+       services only with authorization.
+      No silent training use: do not repurpose private records to train models without separate, informed
+       permission.
+
+
+8.4 Deletion and update behaviour
+Deleting a conversation, long-term memory, sensor record or shared report should be a distinct, understandable
+action. The system must explain whether deletion is immediate, queued, or subject to backup retention limits.
+Model and software updates must not overwrite user records. Data migrations should be versioned, tested and
+reversible when possible.
+
+
+8.5 Security limitations
+No security architecture can guarantee that a device will never be hacked. The project can define a threat
+model, reduce attack surface, protect keys, verify updates, test access controls, detect some suspicious behaviour
+and rehearse incident recovery. Security claims must be tied to test evidence, independent review and clearly
+stated limits.
+
+
+9. Data architecture and operating workflows
+9.1 Data categories
+    Data category                          Examples                                      Handling principle
+                                                                                         Restrict access; protect credentials;
+    Identity and device                    Device IDs, pairing records, access tokens.
+                                                                                         minimize log exposure.
+                                           User messages, assistant replies, selected    Separate from long-term memory; user
+    Conversation history
+                                           transcripts.                                  review and deletion controls.
+                                           User-approved preferences and                 Explicit controls to review, correct, pause
+    Long-term memory
+                                           continuity facts.                             and delete.
+                                           Check-ins, hypotheses, outcomes and user      Highest sensitivity; purpose-limited,
+    Psychological records
+                                           corrections.                                  encrypted and user-controlled.
+                                                                                         Keep separate from ordinary chat; no
+                                           Private reflections, selected notes and
+    Wellbeing diary                                                                      audio recording by default; user can
+                                           user-approved review history.
+                                                                                         review, export and delete.
+                                           Motion, selected physiological readings,      Collect only when enabled; record source
+    Sensor observations
+                                           time stamps.                                  and data quality.
+                                           Trusted contacts, SOS requests, status        Strong access control; minimum
+    Emergency data
+                                           events.                                       disclosure; truthful status history.
+                                           Pairing, permission changes, update and       Log necessary metadata without storing
+    Security events
+                                           access events.                                excess personal content.
+
+
+
+
+9.1.1 Conversation history, memory and diary controls
+The proposed baseline is to save conversation text to encrypted local history by default after clear notice, with
+controls to review, keep, archive or delete conversations and to opt out of saving. Long-term memory is separate
+from full history: it stores only selected continuity facts or preferences and must support review, correction and
+deletion. Wellbeing diary entries are a separate sensitive category. Audio and video are not recorded by default;
+any retained media requires a specific user action and clear retention controls. Optional encrypted backup is
+separate from local storage and requires authorization.
+
+
+
+
+                             Concept and engineering specification • December 2026 | Page 14
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+9.2 Consent-controlled data flow
+
+
+
+
+Figure 6. Consent is checked before capture and before sharing. Revocation and loss of authorization must stop future processing
+                                                          or transfer.
+
+
+9.3 Standalone daily workflow
+1. The user wears the ring and unlocks it using the configured local authentication method.
+2. The ring displays its network, battery, sensor and privacy status.
+3. The user starts a conversation, check-in or reminder directly on the ring.
+4. The ring processes the request locally or uses its own internet connection for online AI services.
+5. The ring stores only the records permitted by the user’s retention and memory settings.
+6. The user can review or manage detailed records later in the ring interface or optionally through CulturaMind.
+
+
+9.4 Connected workflow
+When the user chooses to connect the app or robot, CAMCA checks device identity and the exact permission
+required. Only approved data is transferred. The ring continues to show its own state and can revoke the
+connected device’s access. If the connection ends, the ring returns to standalone operation without assuming
+that the phone or robot will reconnect.
+
+
+9.5 Offline workflow
+In offline mode, the ring should continue supported local features: physical controls, saved reminders, local
+records, selected sensor processing, contact display and limited local assistance. Cloud AI, live knowledge
+retrieval, remote messages and network-based SOS may be unavailable. The interface must identify unavailable
+services clearly rather than simulate completion.
+
+
+10. Technical architecture and interfaces
+10.1 Logical software layers
+ Layer                                                           Responsibilities
+                                                                 Power management, sensor drivers, audio, haptics, radio, secure
+ Wearable hardware / firmware
+                                                                 boot and local controls.
+                                                                 Identity, permissions, local storage, event handling, connectivity
+ Ring operating services
+                                                                 and status reporting.
+
+
+
+                             Concept and engineering specification • December 2026 | Page 15
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+    Layer                                                              Responsibilities
+                                                                       Device discovery, consent checks, message routing, action
+    CAMCA coordination
+                                                                       confirmation and connection recovery.
+                                                                       Check-ins, time-series data, hypothesis ledger, uncertainty, user
+    TRACE-P services
+                                                                       review and outcome tracking.
+                                                                       Dialogue orchestration, language choice, safe prompts, retrieval
+    Conversation and knowledge
+                                                                       and source/uncertainty display.
+                                                                       Authentication, authorization, encryption, key and update
+    MSPTA security services
+                                                                       management, audit and incident handling.
+    Optional interfaces                                                CulturaMind, robot interface and projection user experience.
+
+
+
+
+10.2 Interface principles
+      Every device-to-device message includes authenticated sender identity, timestamp, purpose, permission
+       scope and expiry where applicable.
+      Commands that change state must be idempotent or protected against duplicate execution.
+      An SOS request and an ordinary reminder must use different priority and status semantics.
+      Offline queues must show queued versus transmitted events and must not silently retry sensitive actions
+       without policy.
+      Use secure, versioned interfaces; reject unknown or unauthorized message types.
+      Log meaningful state transitions while avoiding unnecessary content capture.
+
+
+10.3 Physical system extensions
+The robot may include its own compute, microphone, speaker, camera or display, but each sensor remains
+subject to a device-specific permission. The robot is not a clinical monitor. Interactive projection is an optional
+output surface and should display only information the user has chosen to share in that environment. A
+projection session must end cleanly and should not leave private records visible to bystanders.
+
+
+10.4 Suggested high-level module boundaries
+    Module                                    Primary owner                                   Examples of API/event boundary
+                                                                                              Battery state, local lock, sensor enable, SOS
+    Ring Device Core                          Alliance Ring firmware
+                                                                                              control, network state.
+                                                                                              Grant, deny, revoke, expiry, scope, audit
+    Permission Manager                        CAMCA / MSPTA
+                                                                                              event.
+                                                                                              Check-in, context, hypothesis, correction,
+    Psychological Records                     TRACE-P data layer
+                                                                                              outcome, deletion request.
+                                                                                              User turn, response, follow-up prompt,
+    Conversation Orchestrator                 MITRA dialogue layer
+                                                                                              safety boundary, language preference.
+                                                                                              SOS requested, confirmed, queued, sending,
+    Emergency Workflow                        Ring local service + CAMCA
+                                                                                              sent, delivered/failed.
+                                                                                              Pairing, device status, permitted sync,
+    Optional Device Gateway                   CAMCA
+                                                                                              disconnection and recovery.
+
+
+
+
+11. Validation and research plan
+11.1 Validation philosophy
+The project should first establish that the hardware and software behave as specified. Psychological usefulness,
+predictive accuracy, safety and user acceptance are separate claims and require separate evidence. Early testing
+should prioritize synthetic data, bench testing and non-sensitive usability tasks. Do not use a small technical test
+to claim that the system improves mental health.
+
+
+
+
+                                 Concept and engineering specification • December 2026 | Page 16
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+11.2 Engineering test matrix
+    Test area                                  Example measurement                               Pass evidence
+                                                                                                 Core functions remain available and no
+    Standalone independence                    Operate with phone and robot powered off.
+                                                                                                 hidden phone dependency appears.
+                                               Connection success, reconnect time and            Repeatable results across supported network
+    Cellular reliability
+                                               power use.                                        conditions; failure states are honest.
+                                               Runtime under defined workloads;                  Measured runtime and temperature meet
+    Battery and thermal
+                                               temperature during radio/audio activity.          pre-defined safe design limits.
+                                               Speech recognition and response
+                                                                                                 Published test set, error analysis and
+    Voice interaction                          performance across tested languages/noise
+                                                                                                 accessible fallback.
+                                               conditions.
+                                               Signal availability, missingness, repeatability   Documented limitations; sensor output not
+    Sensor quality
+                                               and artefact handling.                            treated as diagnosis.
+                                               Attempt capture/sync after deny, revoke,          System stops prohibited action and records
+    Consent enforcement
+                                               timeout or device disconnect.                     the correct state.
+                                               Test requested, cancelled, queued, sent,          No false “delivered” state; duplicate and
+    SOS state accuracy
+                                               failed and acknowledged states.                   timeout handling verified.
+                                               Threat model, access control, pairing, update     Findings documented and critical issues
+    Security
+                                               integrity and recovery tests.                     resolved before release.
+                                               Export, correction, retention and deletion        User actions are traceable; limits and backup
+    Data lifecycle
+                                               workflows.                                        behaviour are clear.
+                                               Task completion, misunderstanding, prompt         Users can understand the status and control
+    Usability/accessibility
+                                               burden and error recovery.                        the system.
+
+
+
+
+11.3 TRACE-P evaluation
+       Check missing-data patterns and whether repeated check-ins create unacceptable user burden.
+       Assess calibration: when the model says confidence is high, is it actually more reliable?
+       Compare automated interpretations with user corrections and independent review where appropriate.
+       Test whether the hypothesis ledger helps users understand uncertainty and alternatives.
+       Evaluate whether prompts are helpful, neutral or unwanted, including the ability to opt out.
+       Use causal designs only where ethically appropriate and scientifically justified; do not infer causality from
+        correlation alone.
+
+
+11.4 Human-participant safeguards
+Any study involving people, psychological data or sensitive sensing requires appropriate institutional ethics
+review before recruitment or data collection. Participation must be voluntary, the purpose and risks must be
+explained, and withdrawal must be possible. For participants who are minors, additional guardian permission
+and participant assent are required where applicable, alongside qualified oversight and relevant institutional
+rules. The initial engineering programme should use synthetic or appropriately licensed public data wherever
+possible.
+
+
+11.5 Claims ladder
+    Evidence stage                                                      Permitted description
+    Concept only                                                        “Proposed architecture” or “design requirement”.
+                                                                        “Implemented and bench-tested for the specified function under
+    Bench-tested prototype
+                                                                        stated conditions.”
+                                                                        “Participants completed defined tasks; results apply to this
+    Usability evaluation
+                                                                        sample and protocol.”
+                                                                        “Performance was measured on a stated dataset/test protocol
+    Validated technical model
+                                                                        with limitations.”
+                                                                        Any benefit claim must match the population, outcomes, study
+    Controlled outcome research
+                                                                        design and uncertainty.
+
+
+
+
+                                  Concept and engineering specification • December 2026 | Page 17
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+12. Risks, dependencies and feasibility gates
+    Risk / dependency                             Why it matters                                  Mitigation / decision gate
+                                                  Cellular, GNSS, audio, sensors and battery      Build power/volume prototypes; relax form
+    Ring size vs hardware
+                                                  compete for volume.                             factor before overpromising.
+                                                  Independent cellular AI and audio can drain     Measure defined workloads; prioritize sleep
+    Battery life
+                                                  a small battery.                                states and feature budgets.
+                                                                                                  Prototype microphone and output acoustics
+                                                  A ring may not provide clear, private two-
+    Voice audio quality                                                                           early; document fallback only if
+                                                  way audio.
+                                                                                                  independently available.
+                                                                                                  Define offline mode and honest status;
+    Network availability                          Cloud AI, messages and location can fail.
+                                                                                                  support retry without false success.
+                                                  Signals are noisy and not specific to           Use user-reported context; report
+    Sensor interpretation
+                                                  psychological states.                           uncertainty; avoid diagnosis.
+                                                  Multiple devices can create permission          Central, understandable permission model
+    Consent complexity
+                                                  confusion.                                      with device-specific scopes.
+                                                  Accidental triggers can distress contacts and   Confirmation, cancel path, duplicate
+    False SOS
+                                                  users.                                          prevention and careful usability tests.
+                                                  Conversation and psychological records are      Local-first design, encryption, separation,
+    Privacy breach
+                                                  sensitive.                                      least privilege and independent testing.
+                                                                                                  Retrieval provenance, uncertainty, source
+    AI factual errors                             Generated answers may be wrong or stale.
+                                                                                                  checks and correction path.
+                                                  Too many features can dilute the research       Stage work; prioritize standalone ring,
+    Scope expansion
+                                                  contribution.                                   CAMCA, TRACE-P transparency and MSPTA.
+                                                  A companion is not a substitute for             Clear product boundaries, referral pathways
+    Clinical overclaim
+                                                  professional care.                              and non-diagnostic language.
+
+
+
+
+12.1 Non-negotiable release gates
+       The ring demonstrates core functions with the phone and robot switched off.
+       Power, thermal, radio and audio feasibility are measured for the intended workload.
+       Consent-denial and permission-revocation tests pass.
+       SOS status messages match actual transmission and acknowledgement evidence.
+       Security and privacy review findings are addressed before handling real sensitive records.
+       All marketing and research statements distinguish proposed, implemented and validated functions.
+
+
+13. Development roadmap
+    Phase                                         Build focus                                     Exit criteria
+                                                  Freeze core use cases, ring independence
+                                                                                                  Requirements traceability and feasible first
+    0. Requirements and threat model              definition, privacy model, threat model and
+                                                                                                  hardware target.
+                                                  measurable tests.
+                                                  Processor, local storage, power,
+                                                                                                  Ring operates without phone/robot for basic
+    1. Standalone ring feasibility                cellular/eSIM, button, haptics and basic
+                                                                                                  controls and network connection.
+                                                  status UI.
+                                                  Direct ring connectivity, trusted contacts,     Bench-tested calls/messages with success,
+    2. Communication and SOS foundation
+                                                  confirmation and honest status machine.         failure and offline paths documented.
+                                                  Device identity, permissions, pairing,          App adds convenience without becoming
+    3. CAMCA and optional app
+                                                  selective sync and disconnection recovery.      required for core functions.
+                                                  Voice/text interaction, language preferences,
+                                                                                                  Measured accuracy, user controls and safe
+    4. Conversation and adaptive prompts          optional follow-up prompts and source-
+                                                                                                  fallback.
+                                                  aware Q&A.
+                                                  Check-ins, timelines, hypothesis ledger,        Transparent workflow tested with synthetic
+    5. TRACE-P research prototype
+                                                  uncertainty and outcome review.                 or approved data.
+                                                  Optional physical companion, richer             All sensors and data flows governed by
+    6. Robot and projection extension
+                                                  interaction and shared visual interface.        CAMCA permissions.
+                                                  Security testing, accessibility, battery,
+                                                                                                  Claims limited to repeatable evidence and
+    7. Evaluation and hardening                   reliability, privacy and appropriate research
+                                                                                                  documented restrictions.
+                                                  study.
+
+
+                                     Concept and engineering specification • December 2026 | Page 18
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+
+13.1 Recommended first demonstrator
+The first demonstrator should prove the most distinctive engineering requirement: a standalone ring-like
+wearable can run its core controls without a phone or robot, maintain its own state, and truthfully report
+connectivity and SOS workflow status. Add optional app pairing only after that independence test passes. Add
+psychological analytics and human-subject evaluation only after consent, security and data-quality foundations
+are ready.
+
+
+13.2 Feature priority
+ Priority                                    Feature group                                    Reason
+                                             Standalone device, local controls,
+                                             power/connectivity status, consent
+ P0 - Core                                                                                    Proves independence and safe operation.
+                                             manager, emergency contacts and
+                                             truthful SOS state.
+                                             CAMCA, TRACE-P ledger, check-ins, user           Establishes the intended technical and
+ P1 - Research core
+                                             corrections and uncertainty.                     research contributions.
+                                             Adaptive conversation, multilingual
+ P2 - Experience                             interface, detailed app reports and              Improves usability after core reliability.
+                                             optional robot.
+                                             Interactive projection, advanced visual
+                                                                                              Requires additional hardware, privacy
+ P3 - Future extension                       sensing, more extensive automation and
+                                                                                              review and validation.
+                                             broader personalization.
+
+
+
+
+14. Feature catalogue: consolidated view
+ Feature family                              Included capabilities                            Control / limitation
+                                                                                              May be wrong; online services need
+                                             Everyday conversation, explanations, user-
+ AI companion                                                                                 connection; no professional-care
+                                             preferred tone/language, context continuity.
+                                                                                              replacement.
+                                             Optional follow-ups, alternate wording,          No leading interrogation; user may skip or
+ Adaptive questioning
+                                             pacing and user corrections.                     disable.
+                                             User-selected language, regional phrasing,
+                                                                                              No stereotype-based inference; users can
+ Cultural and language intelligence          reviewed localization and communication
+                                                                                              correct or disable adaptation.
+                                             preferences.
+                                             Optional conversation rehearsal,
+                                                                                              No pressure, diagnosis or worth-scoring;
+ Social confidence and adaptive learning     communication practice and feedback-led
+                                                                                              user controls learning and prompts.
+                                             personalization.
+                                             Check-ins, journaling, time-series patterns,     Non-diagnostic, uncertainty-aware and user-
+ Psychological reflection
+                                             PHL and outcome review.                          controlled.
+                                             Standalone AI access, supported sensors,         Only functions physically supported by the
+ Alliance Ring                               reminders, local storage, alerts, SOS, and       ring hardware; message/call actions require
+                                             supported calls/message dictation.               confirmation; offline limitations visible.
+                                             Voice/visual interaction, expressive interface   Optional platform; no independent authority
+ Robot companion
+                                             and optional sensors.                            over ring permissions.
+                                             History review, memory controls, reports,        Optional; does not own the ring’s core
+ CulturaMind
+                                             charts, settings and optional backup.            operation.
+                                             User-directed audio or optional camera           Explicit consent, indicators, minimal
+ Environmental awareness
+                                             tasks.                                           capture, no covert monitoring.
+                                             Trusted contacts, SOS, reminders, reports        No guaranteed delivery; no unverified
+ Emergency features
+                                             and status tracking.                             responder dispatch claims.
+                                             Encryption, device identity, access control,
+                                                                                              Risk reduction and testing, not perfect-
+ Privacy and security                        secure updates, audit, history/memory/diary
+                                                                                              security guarantee.
+                                             controls and recovery.
+                                             Optional interactive visual surface for          Future extension; not needed for core
+ Projection
+                                             guided or shared content.                        functionality.
+
+
+
+
+                                Concept and engineering specification • December 2026 | Page 19
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+14.1 User control commitments
+   The user controls when to start a conversation or check-in.
+   The user can pause, mute or stop adaptive questions.
+   The user can see when microphone or camera sensing is active.
+   The user can review and correct psychological hypotheses and personal records.
+   The user chooses which data can be shared with the app, robot, contacts or cloud.
+   The user can manage long-term memory separately from full conversation history.
+   The user can view the status of emergency actions without misleading success language.
+
+
+15. Example end-to-end scenarios
+Scenario A: Ring-only check-in
+1. The user starts a check-in directly on the Alliance Ring.
+2. The ring asks a short user-selected question and stores the response locally according to the user’s settings.
+3. If the user enables online assistance, the ring uses its own network connection; the phone is not involved.
+4. TRACE-P may compare the check-in with earlier user-approved entries and present a cautious pattern
+    summary.
+5. The user may review, correct, skip or delete the interpretation.
+
+
+Scenario B: Conversation changes
+1. The conversational module notices a change in interaction pattern, without deciding what it means.
+2. It offers one optional, neutral check-in and allows a topic change.
+3. The user chooses whether to share context; the system accepts the user’s explanation.
+4. The hypothesis ledger records only the user-approved observation and context, not an automatic diagnosis.
+
+
+Scenario C: User-initiated audio awareness
+1. The user explicitly starts a defined audio task and sees an active microphone indicator.
+2. The system processes only the required audio and avoids storing a full recording by default.
+3. The user can stop the task immediately, inspect any retained summary and delete it.
+4. The system does not treat vocal features as proof of an emotion or mental condition.
+
+
+Scenario D: Emergency request while phone is unavailable
+1. The user triggers SOS on the ring itself.
+2. The ring shows the configured confirmation step and allows cancellation before sending.
+3. The ring attempts transmission using its own supported network connection.
+4. The interface displays the precise state. If no network is available, it reports that the alert has not been
+    delivered.
+
+
+Scenario E: Ring reconnects to the app
+1. The user chooses to pair CulturaMind and approves defined permission scopes.
+2. CAMCA transfers only approved records and shows sync status.
+3. The app presents detailed reports and settings; the ring remains usable when the app is closed or removed.
+
+
+
+
+                            Concept and engineering specification • December 2026 | Page 20
+MITRA–TRACE | PROJECT BLUEPRINT
+
+
+
+16. Glossary
+ Term                                                     Meaning
+ Alliance Ring                                            The standalone primary wearable in the MITRA ecosystem.
+                                                          Consent-Aware Multimodal Coordination Architecture; governs
+ CAMCA
+                                                          permissions and device coordination.
+                                                          The optional MITRA smartphone app and detailed user
+ CulturaMind
+                                                          dashboard.
+                                                          Ecological Momentary Assessment; repeated brief assessments
+ EMA
+                                                          in everyday contexts.
+                                                          A family of methods for collecting reports close to when
+ Experience sampling
+                                                          experiences occur.
+ GNSS                                                     Global Navigation Satellite System; satellite-based positioning.
+                                                          Analysis focused on patterns within one person rather than only
+ Idiographic analysis
+                                                          group averages.
+ MSPTA                                                    MITRA Security, Privacy and Trust Architecture.
+                                                          Psychological Hypothesis Ledger; a record of observations,
+ PHL
+                                                          alternatives, uncertainty and review.
+                                                          Transdiagnostic Research, Assessment, Causal Exploration and
+ TRACE-P
+                                                          Evidence-based Personalisation.
+                                                          A device performs its core supported functions without relying
+ Standalone operation
+                                                          on another nearby device.
+                                                          Information the user explicitly provides, such as a check-in or
+ User-reported data
+                                                          correction.
+                                                          A state supported by an acknowledgement from the receiving
+ Delivery confirmed
+                                                          endpoint; not merely a local send event.
+
+
+
+
+Final design statement
+MITRA–TRACE is designed around an independent Alliance Ring, optional companion interfaces, a consent-
+aware coordination layer, an evidence-transparent psychological support engine and a security/privacy
+foundation. Its central promise is not that a wearable can solve every psychological problem or guarantee
+safety. Its engineering promise is that core ring functions do not depend on a phone or robot; device
+coordination is permission-controlled; psychological interpretations remain uncertain and reviewable;
+emergency status is truthful; and sensitive data is governed through explicit user control.
+
+ Mentor review focus Focus first on ring feasibility: size, battery, audio and connectivity. Then test whether
+ CAMCA + TRACE-P + MSPTA measurably improve transparency, reliability and user control.
+
+
+
+
+                          Concept and engineering specification • December 2026 | Page 21
+

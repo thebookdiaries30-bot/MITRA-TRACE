@@ -1,0 +1,47 @@
+# CHANGELOG.md — MITRA–TRACE / CulturaMind
+
+## 0.3.0 — 2026-12-14
+
+### Added
+- Stage E feature screens on the live data layer, replacing truthful placeholders:
+  TRACE-P check-ins, Psychological Hypothesis Ledger (review states + revision history),
+  SREE evidence repository (provenance + uncertainty fields), MITRA-MSE education
+  (honest empty library pending clinical review), biopsychosocial workspace (four
+  dimensions), adaptive learning goals, social-confidence practice (plan/reflect/rate,
+  no scoring), and reminders.
+- Permanent governance docs: ARCHITECTURE.md, TECHNICAL_DECISIONS.md, TEST_STRATEGY.md,
+  ACCEPTANCE_TEST_RESULTS.md, KNOWN_LIMITATIONS.md, CHANGELOG.md.
+
+### Fixed
+- Missing icon import and a select value typing error in the social practice page
+  (caught by typecheck before any claim of completion).
+
+## 0.2.0 — 2026-12-14
+
+### Added
+- Requirements reconciliation: read full 57-page spec (incl. Sections 29–31) + blueprint;
+  `AGENTS.md`, `SOURCE_TRACEABILITY.md`, `PRODUCT_REQUIREMENTS.md`, `FEATURE_REGISTER.csv`.
+- Database: foundation migration (profiles, conversations, messages, long-term memory,
+  wellbeing diary, observations, hypotheses + revisions, biopsychosocial, learning goals,
+  practice sessions, reminders) and governance migration (consent grants, CAMCA devices +
+  events, MAER contacts + emergency events, SREE evidence, knowledge library, MSE records,
+  analytics + audit events, study enrolment/responses, support evaluations) — all with
+  owner-scoped RLS and minimal grants.
+- Auth: email sign-in/registration with session context and profile bootstrap.
+- App shell: 25-area navigation, skip link, AI-disclosure banner, protected routes.
+- MITRA AI chat with server-side edge-function gateway (honest unconfigured state).
+- Voice conversation with visible listening states, editable transcript, denied/unsupported
+  fallbacks.
+- Character selection (MITRA/MIRA/no-character) persisted to profile.
+- Conversation history (search/archive/delete) and personal memory (approve/delete,
+  enable/disable).
+- Wellbeing diary (create/edit/delete, tags, context).
+- Truthful placeholders for planned-but-unbuilt screens.
+
+### Changed
+- Applied Futuristic Visual Experience addendum: navy/electric-blue/cyan design system,
+  CSS-only ambient backdrop, glassmorphism panels, reduced-motion support.
+
+### Security
+- All authorization server-side via RLS; no secrets in client code; edge function
+  verifies JWT on every call.

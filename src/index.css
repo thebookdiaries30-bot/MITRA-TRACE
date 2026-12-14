@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * MITRA-TRACE futuristic design system.
+ * Palette per visual addendum: deep midnight navy background, electric blue ambient,
+ * cyan interactive highlights, ice blue secondary, white text, soft violet limited accent,
+ * silver borders. All body text stays >= 4.5:1 on its background.
+ */
+:root {
+  --bg: #050b18;
+  --bg-2: #081226;
+  --surface: rgba(13, 27, 54, 0.55);
+  --surface-strong: rgba(16, 33, 64, 0.85);
+  --ink: #f4f8ff;
+  --ink-soft: #a9bde0;
+  --line: rgba(140, 180, 235, 0.22);
+  --silver: rgba(190, 210, 240, 0.35);
+  --brand: #37e0f5;          /* cyan highlight */
+  --brand-ink: #05272e;      /* text on cyan */
+  --blue: #2f7cf6;           /* electric blue */
+  --blue-soft: rgba(47, 124, 246, 0.18);
+  --ice: #bfe3ff;
+  --violet: #9d8cff;         /* limited secondary accent */
+  --danger: #ff7a70;
+  --warn: #ffce6b;
+  --success: #55e6a5;
+  --glow: 0 0 24px rgba(55, 224, 245, 0.25);
+  /* compatibility tokens for earlier pages */
+  --surface-raised: rgba(16, 33, 64, 0.85);
+  --brand-soft: rgba(55, 224, 245, 0.12);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Ambient futuristic backdrop: layered gradients + faint circuit/holo lines, pure CSS. */
+.mitra-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(47, 124, 246, 0.28), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(55, 224, 245, 0.12), transparent 55%),
+    radial-gradient(1000px 800px at 50% 120%, rgba(157, 140, 255, 0.10), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%);
+}
+
+.mitra-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(140, 190, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 190, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(140, 190, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 190, 255, 0.03) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 80%);
+}
+
+.mitra-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 42%, rgba(55, 224, 245, 0.05) 50%, transparent 58%),
+    linear-gradient(245deg, transparent 55%, rgba(47, 124, 246, 0.06) 65%, transparent 75%);
+}
+
+/* Reduced motion: freeze all decorative animation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes holo-pulse {
+  0%, 100% { opacity: 0.55; box-shadow: 0 0 12px rgba(55, 224, 245, 0.2); }
+  50% { opacity: 1; box-shadow: 0 0 22px rgba(55, 224, 245, 0.45); }
+}
+
+@keyframes holo-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.holo-pulse {
+  animation: holo-pulse 2.4s ease-in-out infinite;
+}
+
+.holo-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(55, 224, 245, 0.35), transparent);
+  animation: holo-sweep 1.6s linear infinite;
+}
+
+/* Glass panel */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glow-ring {
+  box-shadow: var(--glow);
+  border-color: rgba(55, 224, 245, 0.45);
+}
+
+/* Epistemic category badge tints */
+.cat-verified_fact { background: rgba(85, 230, 165, 0.16); color: #8ff0c8; }
+.cat-user_fact { background: rgba(47, 124, 246, 0.2); color: #a9c8ff; }
+.cat-inference { background: rgba(255, 206, 107, 0.15); color: #ffe1a1; }
+.cat-possibility { background: rgba(157, 140, 255, 0.18); color: #cfc6ff; }
+.cat-suggestion { background: rgba(55, 224, 245, 0.15); color: #a5f0fb; }
+.cat-recommendation { background: rgba(255, 122, 112, 0.16); color: #ffb4ae; }
+.cat-unknown { background: rgba(169, 189, 224, 0.14); color: #c8d6f0; }
+
+/* Review state tints */
+.review-not_reviewed { background: rgba(169, 189, 224, 0.14); color: #c8d6f0; }
+.review-accepted_possibility { background: rgba(85, 230, 165, 0.16); color: #8ff0c8; }
+.review-corrected { background: rgba(47, 124, 246, 0.2); color: #a9c8ff; }
+.review-rejected { background: rgba(255, 122, 112, 0.16); color: #ffb4ae; }
+.review-deferred { background: rgba(255, 206, 107, 0.15); color: #ffe1a1; }
+.review-professional_reviewed { background: rgba(157, 140, 255, 0.18); color: #cfc6ff; }
+
+::selection {
+  background: rgba(55, 224, 245, 0.35);
+  color: #ffffff;
+}

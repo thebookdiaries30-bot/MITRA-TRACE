@@ -1,0 +1,49 @@
+# ACCEPTANCE_TEST_RESULTS.md — MITRA–TRACE
+
+All results recorded from actually executed checks. Nothing here is aspirational.
+Environment: Bolt cloud sandbox, Linux, Vite 7, React 18. Last updated 14 December 2026.
+
+## Executed
+
+| Date | Check | Result | Evidence |
+|------|-------|--------|----------|
+| 2026-12-14 | `npm run typecheck` (app project) | PASS (0 errors) | Terminal output after final edit |
+| 2026-12-14 | `npm run build` | PASS — bundle ~343 kB JS (103 kB gzip), 21.7 kB CSS | Vite output |
+| 2026-12-14 | Migration `foundation_schema` applied | PASS — 12 tables + RLS + owner policies + grants | apply_migration success |
+| 2026-12-14 | Migration `governance_schema` applied | PASS — 13 tables + RLS + policies + grants | apply_migration success |
+| 2026-12-14 | Migration `profiles_character_id` applied | PASS — additive column | apply_migration success |
+| 2026-12-14 | Edge function `mitra-ai` deployed | PASS — JWT-verified, CORS-complete | deploy tool success |
+| 2026-12-14 | Deployment secrets audit | `AI_PROVIDER` / `AI_MODEL` / `AI_API_KEY` NOT configured → chat truthfully reports unconfigured | list_edge_function_secrets (empty) |
+| 2026-12-14 | Spec extraction verified | 57-page spec + blueprint extracted; duplicate copy confirmed byte-identical | pdftotext + diff |
+| 2026-12-14 | Theme regression sweep | No legacy light-theme (`dark:`) classes remain in any source file | grep across src/ |
+
+## Executed with findings
+
+| Date | Check | Result | Finding |
+|------|-------|--------|---------|
+| 2026-12-14 | First `foundation_schema` apply | FAILED then fixed | Drafting typo in final table; reapplied corrected SQL under same filename |
+
+## Not yet executed (honest gaps)
+
+- Interactive preview testing of each screen (requires running preview; to be executed
+  screen by screen as features are completed).
+
+## Stage E — 2026-12-14 (TRACE-P, PHL, SREE, MSE education, biopsychosocial, learning, social practice, reminders)
+
+| Check | Result | Evidence |
+|-------|--------|----------|
+| `npm run typecheck` | PASS (0 errors) after fixing a missing import and a null-vs-string select value in SocialPractice | Terminal output |
+| `npm run build` | PASS — 372 kB JS (109 kB gzip), 22 kB CSS | Vite output |
+| 8 new screens routed (replacing placeholders) | DONE — /trace-p, /phl, /sree, /mse, /biopsychosocial, /learning, /social-practice, /reminders | src/App.tsx |
+| Register updated | DONE — 11 rows moved from NOT STARTED to IMPLEMENTED with honest "preview testing pending" note | FEATURE_REGISTER.csv |
+| Interactive CRUD testing in the running preview | NOT YET DONE — recorded as gap, not claimed as pass | — |
+
+## Not yet executed (carried forward)
+
+- RLS cross-user isolation test with two real accounts.
+- Voice flows in a real browser (STT/TTS behaviour varies by browser).
+- AI conversation end-to-end with a configured provider.
+- Accessibility audit with screen reader.
+- Maker Console analytics with suppression thresholds (page not yet built).
+- Unit and integration test suites (no test runner configured yet — recorded as a gap,
+  not as passing).
