@@ -1,7 +1,20 @@
 # ACCEPTANCE_TEST_RESULTS.md — MITRA–TRACE
 
 All results recorded from actually executed checks. Nothing here is aspirational.
-Environment: Bolt cloud sandbox, Linux, Vite 7, React 18. Last updated 14 December 2026.
+Environment: Bolt cloud sandbox, Linux, Vite 7, React 18. Last updated 15 December 2026.
+
+## Executed this audit (15 December 2026)
+
+| Date | Check | Result | Evidence |
+|------|-------|--------|----------|
+| 2026-12-15 | Security advisor lint | PASS — 0 findings | Advisor output |
+| 2026-12-15 | Security posture inspection | PASS — 25/25 tables RLS-enabled, owner-scoped policies | Posture report |
+| 2026-12-15 | Migration `harden_grants_least_privilege` | PASS — unused anon grants revoked; append-only tables made insert/select-only for authenticated | apply_migration success |
+| 2026-12-15 | `npm run typecheck` | PASS (0 errors) | Terminal output |
+| 2026-12-15 | `npm run build` | PASS — 374.94 kB JS (110.09 kB gzip), 21.98 kB CSS | Vite output |
+| 2026-12-15 | Secret exposure scan | PASS — no private keys client-side | grep across src/ |
+| 2026-12-15 | HTML injection scan | PASS — no dangerouslySetInnerHTML | grep across src/ |
+| 2026-12-15 | Help route repair | VERIFIED statically — public route outside Protected group | src/App.tsx, src/pages/Help.tsx |
 
 ## Executed
 

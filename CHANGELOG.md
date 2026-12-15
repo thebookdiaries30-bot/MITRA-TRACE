@@ -1,5 +1,23 @@
 # CHANGELOG.md — MITRA–TRACE / CulturaMind
 
+## 0.3.1 — 2026-12-15 (audit and repair pass)
+
+### Fixed
+- Help and Support was unreachable when signed out (the sign-in screen's link led back to
+  sign-in). Help is now a real public page with substantive content; the signed-in sidebar
+  link still works.
+- Database grants tightened to least privilege: the signed-out role's unused grants were
+  revoked on all 25 tables, and unused write grants removed from five append-only tables.
+  No policy or data was changed.
+
+### Added
+- `MITRA_TRACE_QA_EVIDENCE/` package: PROJECT_AUDIT, SECURITY_REVIEW, TEST_RESULTS,
+  AI_PROVIDER_STATUS, KNOWN_LIMITATIONS (audit copies).
+
+### Verified
+- Security advisor: 0 findings. RLS owner-scoping confirmed on all 25 tables.
+- Typecheck and production build pass.
+
 ## 0.3.0 — 2026-12-14
 
 ### Added

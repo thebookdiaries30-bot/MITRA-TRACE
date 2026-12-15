@@ -18,6 +18,7 @@ import Biopsychosocial from '@/pages/Biopsychosocial';
 import Learning from '@/pages/Learning';
 import SocialPractice from '@/pages/SocialPractice';
 import Reminders from '@/pages/Reminders';
+import Help from '@/pages/Help';
 import { Spinner } from '@/components/ui';
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -35,6 +36,7 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/signin" element={<SignIn />} />
+          <Route path="/help" element={<Help />} />
           <Route
             element={
               <Protected>
@@ -66,7 +68,6 @@ export default function App() {
             <Route path="/language" element=<Placeholder title='Language and Cultural Preferences' area='language and cultural preferences' /> />
             <Route path="/privacy" element=<Placeholder title='Privacy and Security' area='privacy and consent controls' /> />
             <Route path="/settings" element=<Placeholder title='Settings' area='settings' /> />
-            <Route path="/help" element=<Placeholder title='Help and Support' area='help and support' /> />
             <Route path="/maker" element=<Placeholder title='Maker Console' area='protected maker analytics' /> />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
