@@ -50,9 +50,9 @@ export async function listConversations(): Promise<Conversation[]> {
   return (data ?? []) as Conversation[];
 }
 
-export async function createConversation(title: string, characterId: string): Promise<Conversation> {
+export async function createConversation(title: string, characterId: string, saveEnabled = true): Promise<Conversation> {
   const { data, error } = await supabase
-    .from('conversations').insert({ title, character_id: characterId }).select('*').maybeSingle();
+    .from('conversations').insert({ title, character_id: characterId, save_enabled: saveEnabled }).select('*').maybeSingle();
   handle(error, data);
   if (!data) throw new Error('Conversation creation failed');
   return data as Conversation;
@@ -78,7 +78,11 @@ export async function listMessages(conversationId: string): Promise<Message[]> {
 export async function addMessage(m: {
   conversation_id: string; role: Message['role']; content: string;
   epistemic_category?: Message['epistemic_category']; language?: string;
-}): Promise<Message> {
+}): Promise<Message | null> {
+  // Returns null when conversation saving is disabled (consent-enforced, not an error).
+  const { data: conv } = await supabase
+    .from('conversations').select('save_enabled').eq('id', m.conversation_id).maybeSingle();
+  if (conv && (conv as { save_enabled: boolean }).save_enabled === false) return null;
   const { data, error } = await supabase.from('messages').insert(m).select('*').maybeSingle();
   handle(error, data);
   if (!data) throw new Error('Message insert failed');

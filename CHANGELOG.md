@@ -1,5 +1,22 @@
 # CHANGELOG.md — MITRA–TRACE / CulturaMind
 
+## 0.5.0 — 2026-12-15
+
+### Fixed
+- Triage of reported "missing Settings import" — false alarm (stale dev-server snapshot);
+  all pages exist and typecheck is clean.
+- Conversation saving is now consent-enforced: with saving off, conversations are created
+  unsaved and messages are never written (previously the toggle was cosmetic).
+- Failed AI exchanges now offer a Retry instead of silently losing the message.
+- Stop control aborts an in-flight AI request.
+- MIRA is a real second identity with her own system prompt; switching characters starts
+  a fresh conversation and saved conversations remember which character they used.
+
+### Honest status
+- No AI provider credentials have ever been supplied for this project (verified against
+  the deployment secrets list). Live AI responses remain BLOCKED on the owner adding
+  AI_PROVIDER, AI_MODEL, AI_API_KEY — never fabricated.
+
 ## 0.4.0 — 2026-12-15
 
 ### Added
