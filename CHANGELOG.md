@@ -1,5 +1,26 @@
 # CHANGELOG.md — MITRA–TRACE / CulturaMind
 
+## 0.4.0 — 2026-12-15
+
+### Added
+- All remaining screens, replacing every placeholder — the whole navigation now leads to
+  a real page:
+  Devices (inventory with honest NOT-SUPPORTED messaging for pairing/BP), MAER Emergency
+  Centre (trusted contacts + nine-state test-only workflow with status history), Privacy
+  and Security (per-purpose consent grant/revoke ledger), Settings (style, language,
+  accessibility, data controls), Language and Culture (with honest capability matrix),
+  Reports (activity summaries labelled as counts, not wellbeing measures), Problem
+  Explorer (feeds TRACE-P), Knowledge Library (read-only, review-status labelled), Maker
+  Console (own-installation aggregates only; cross-user analytics honestly unavailable),
+  Style Studio (accent preference + official artwork; no fake garment recolouring).
+
+### Removed
+- The placeholder page component — no route needs it.
+
+### Verified
+- Typecheck and production build pass. Register rows for CAMCA-01, MAER-01, MSPTA-01 and
+  MAKER-01 updated with honest partial/implemented status.
+
 ## 0.3.1 — 2026-12-15 (audit and repair pass)
 
 ### Fixed

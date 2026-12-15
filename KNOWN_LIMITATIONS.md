@@ -23,12 +23,11 @@ Honest record of what this version cannot do. Updated as work proceeds. Last: 14
 
 ## Not yet built (planned, in FEATURE_REGISTER.csv)
 
-6. Reports and charts, devices/CAMCA, emergency centre (MAER), language, privacy,
-   settings, help, Maker Console, Problem Explorer, Style Studio — navigation exists
-   with truthful placeholders. TRACE-P check-ins, PHL, SREE, MSE education,
-   biopsychosocial, learning, social practice and reminders are now built (see CHANGELOG
-   0.3.0); their data layer and schema were already live.
-7. Style Studio (needs compatible outfit assets; no colour-change-as-garment pretending).
+6. Nothing — every navigation item now leads to a real screen (Stage E + Stage F).
+   Features with external dependencies degrade honestly: live AI replies await provider
+   secrets, device pairing/BP await a compatible device, MAER message delivery awaits a
+   messaging integration, and cross-user maker analytics await a server-side maker role.
+7. Style Studio outfit changes (needs compatible garment assets; no colour-change-as-garment pretending).
 
 ## Process gaps
 

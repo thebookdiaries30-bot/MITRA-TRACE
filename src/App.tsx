@@ -9,7 +9,6 @@ import Characters from '@/pages/Characters';
 import History from '@/pages/History';
 import Memory from '@/pages/Memory';
 import Diary from '@/pages/Diary';
-import Placeholder from '@/pages/Placeholder';
 import TraceP from '@/pages/TraceP';
 import Phl from '@/pages/Phl';
 import Sree from '@/pages/Sree';
@@ -19,6 +18,16 @@ import Learning from '@/pages/Learning';
 import SocialPractice from '@/pages/SocialPractice';
 import Reminders from '@/pages/Reminders';
 import Help from '@/pages/Help';
+import Devices from '@/pages/Devices';
+import Emergency from '@/pages/Emergency';
+import Privacy from '@/pages/Privacy';
+import Settings from '@/pages/Settings';
+import Language from '@/pages/Language';
+import Reports from '@/pages/Reports';
+import ProblemExplorer from '@/pages/ProblemExplorer';
+import Knowledge from '@/pages/Knowledge';
+import Maker from '@/pages/Maker';
+import StyleStudio from '@/pages/StyleStudio';
 import { Spinner } from '@/components/ui';
 
 function Protected({ children }: { children: React.ReactNode }) {
@@ -51,24 +60,24 @@ export default function App() {
             <Route path="/history" element={<History />} />
             <Route path="/memory" element={<Memory />} />
             <Route path="/diary" element={<Diary />} />
-            <Route path="/style-studio" element={<Placeholder title="Style Studio" area="character customisation" />} />
-            <Route path="/problem-explorer" element=<Placeholder title='Problem Explorer' area='problem exploration' /> />
+            <Route path="/style-studio" element={<StyleStudio />} />
+            <Route path="/problem-explorer" element={<ProblemExplorer />} />
             <Route path="/trace-p" element={<TraceP />} />
             <Route path="/phl" element={<Phl />} />
             <Route path="/sree" element={<Sree />} />
             <Route path="/social-practice" element={<SocialPractice />} />
             <Route path="/learning" element={<Learning />} />
-            <Route path="/knowledge" element=<Placeholder title='Psychological Knowledge Library' area='knowledge library' /> />
+            <Route path="/knowledge" element={<Knowledge />} />
             <Route path="/mse" element={<Mse />} />
             <Route path="/biopsychosocial" element={<Biopsychosocial />} />
             <Route path="/reminders" element={<Reminders />} />
-            <Route path="/reports" element=<Placeholder title='Reports and Charts' area='reports and charts' /> />
-            <Route path="/devices" element=<Placeholder title='Connected Services and Devices' area='CAMCA device connections' /> />
-            <Route path="/emergency" element=<Placeholder title='MAER Emergency Centre' area='emergency workflows' /> />
-            <Route path="/language" element=<Placeholder title='Language and Cultural Preferences' area='language and cultural preferences' /> />
-            <Route path="/privacy" element=<Placeholder title='Privacy and Security' area='privacy and consent controls' /> />
-            <Route path="/settings" element=<Placeholder title='Settings' area='settings' /> />
-            <Route path="/maker" element=<Placeholder title='Maker Console' area='protected maker analytics' /> />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/devices" element={<Devices />} />
+            <Route path="/emergency" element={<Emergency />} />
+            <Route path="/language" element={<Language />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/maker" element={<Maker />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
