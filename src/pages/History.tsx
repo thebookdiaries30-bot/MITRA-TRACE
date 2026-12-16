@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { listConversations, deleteConversation, updateConversation } from '@/lib/api';
+import { listConversations, listMessages, deleteConversation, updateConversation } from '@/lib/api';
 import { Card, PageHeader, Button, Input, EmptyState, Spinner, ErrorState, Badge } from '@/components/ui';
 import { Trash2, Search, Archive } from 'lucide-react';
 import type { Conversation } from '@/lib/types';
@@ -33,6 +33,25 @@ export default function History() {
     setConversations((prev) => prev.filter((c) => c.id !== id));
   }
 
+  async function onExport() {
+    try {
+      const withMessages = await Promise.all(
+        conversations.map(async (c) => ({ ...c, messages: await listMessages(c.id) })),
+      );
+      const blob = new Blob([JSON.stringify({ exported_at: new Date().toISOString(), conversations: withMessages }, null, 2)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mitra-trace-conversations-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Export failed');
+    }
+  }
+
   const filtered = conversations.filter((c) => c.title.toLowerCase().includes(query.toLowerCase()));
 
   return (
@@ -45,6 +64,9 @@ export default function History() {
       <div className="mb-4 flex items-center gap-2">
         <Search size={16} aria-hidden className="text-[var(--ink-soft)]" />
         <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search conversation titles" aria-label="Search conversations" />
+        <Button variant="secondary" onClick={onExport} disabled={loading || conversations.length === 0}>
+          Export all
+        </Button>
       </div>
       {loading ? (
         <Spinner />
@@ -76,7 +98,7 @@ export default function History() {
         </ul>
       )}
       <p className="mt-4 text-xs text-[var(--ink-soft)]">
-        Deleting a conversation removes its messages permanently. Export is available in Reports.
+        Deleting a conversation removes its messages permanently. Export downloads every saved conversation with its messages as a JSON file.
       </p>
       <Link to="/chat" className="mt-2 inline-block text-sm font-medium text-[var(--brand)] hover:underline">
         Open MITRA AI
